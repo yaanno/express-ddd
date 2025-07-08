@@ -3,8 +3,8 @@ node_modules
 
 .vscode
 
-src/swagger.json
-src/routes.ts
+**/*swagger.json
+**/*routes.ts
 
 .env
 *.exe

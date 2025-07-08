@@ -1,6 +1,6 @@
-import { Order } from "./order.entity";
-import { CreateOrderDTO } from "./create-order.dto";
-import { OrderRepository } from "./order.repository";
+import { Order } from "../models/order.entity";
+import { CreateOrderDTO } from "../dtos/create-order.dto";
+import { OrderRepository } from "../repositories/order.repository";
 
 export class OrderService {
   constructor(private repo: OrderRepository) {}

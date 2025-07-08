@@ -1,4 +1,4 @@
-import { Order } from "./order.entity";
+import { Order } from "../models/order.entity";
 
 export interface OrderRepository {
   save(order: Order): Order;
@@ -14,6 +14,9 @@ export class InMemoryOrderRepository implements OrderRepository {
   }
 
   findAll(): Order[] {
+    if (this.orders.length === 0) {
+      throw new Error("No orders found");
+    }
     return this.orders;
   }
 }

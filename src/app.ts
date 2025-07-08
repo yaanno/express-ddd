@@ -1,18 +1,22 @@
 import express from "express";
-import { InMemoryOrderRepository } from "./shared/order.repository";
-import { OrderService } from "./shared/order.service";
-import { createOrderRouter } from "./http/order.controller";
+import { InMemoryOrderRepository } from "./repositories/order.repository";
+import { OrderService } from "./services/order.service";
+import { RegisterRoutes } from "../dist/routes";
+import swaggerUi from "swagger-ui-express";
+import * as swaggerDocument from "../dist/swagger.json";
 
 export function createApp() {
   const app = express();
   app.use(express.json());
 
-  // Manual DI
-  const repo = new InMemoryOrderRepository();
-  const service = new OrderService(repo);
-  const orderRouter = createOrderRouter(service);
+  RegisterRoutes(app); // tsoa routes
 
-  app.use("/orders", orderRouter);
+  // Manual DI
+  // const repo = new InMemoryOrderRepository();
+  // const service = new OrderService(repo);
+  // const orderRouter = createOrderRouter(service);
+
+  app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
   return app;
 }
