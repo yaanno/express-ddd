@@ -1,0 +1,17 @@
+build
+node_modules
+
+.vscode
+
+src/swagger.json
+src/routes.ts
+
+.env
+*.exe
+
+coverage
+junit.xml
+.DS_Store
+/.idea/*
+
+test

@@ -1,0 +1,15 @@
+{
+    "exec": "ts-node -r dotenv/config src/server.ts",
+    "watch": [
+        "src",
+        "node_modules/@innovationlab/geoace-utils/lib/index.js"
+    ],
+    "ext": "ts,js",
+    "ignore": [
+        "src/**/*.spec.ts",
+        "src/routes.ts"
+    ],
+    "ignoreRoot": [
+        ".git"
+    ]
+}
