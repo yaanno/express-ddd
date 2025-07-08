@@ -5,10 +5,10 @@
         "src/controllers/*.ts"
     ],
     "spec": {
-        "outputDirectory": "dist",
+        "outputDirectory": "src",
         "specVersion": 3
     },
     "routes": {
-        "routesDir": "dist"
+        "routesDir": "src"
     }
 }

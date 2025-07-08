@@ -9,12 +9,12 @@ import {
 } from "../repositories/order.repository";
 import { validateDto } from "../shared/validate";
 
+const repo: OrderRepository = new InMemoryOrderRepository();
+
 @Route("orders")
 @Tags("Orders")
 export class OrderController extends Controller {
-  private repo: OrderRepository = new InMemoryOrderRepository();
-
-  private service: OrderService = new OrderService(this.repo);
+  private service: OrderService = new OrderService(repo);
 
   @Post()
   public async createOrder(@Body() dto: CreateOrderDTO): Promise<Order> {

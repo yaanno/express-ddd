@@ -14,9 +14,6 @@ export class InMemoryOrderRepository implements OrderRepository {
   }
 
   findAll(): Order[] {
-    if (this.orders.length === 0) {
-      throw new Error("No orders found");
-    }
     return this.orders;
   }
 }
