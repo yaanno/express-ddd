@@ -1,4 +1,4 @@
-import { Order } from "../models/order.entity";
+import { Order } from "../domain/order.entity";
 
 export interface OrderRepository {
   save(order: Order): Order;

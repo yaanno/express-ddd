@@ -1,4 +1,5 @@
-import { Order } from "../models/order.entity";
+import { Order } from "../domain/order.entity";
+import { EmailAddress } from "../domain/value-objects/email-address.vo";
 import { CreateOrderDTO } from "../dtos/create-order.dto";
 import { OrderRepository } from "../repositories/order.repository";
 
@@ -9,7 +10,7 @@ export class OrderService {
     const order = new Order(
       Math.random().toString(36).substring(2),
       dto.userId,
-      dto.userEmail,
+      new EmailAddress(dto.userEmail),
       dto.productIds,
       new Date()
     );
