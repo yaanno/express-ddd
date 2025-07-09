@@ -5,10 +5,20 @@ import swaggerUi from "swagger-ui-express";
 import * as swaggerDocument from "./swagger.json";
 import { ApiError } from "./errors/api.errors";
 import { ValidateError } from "tsoa";
+import { logger } from "./shared/logger";
+import { errorLogger, requestLogger } from "./middleware/request-logger.middleware";
 
 export function createApp() {
   const app = express();
+
+  // Logging middleware
+  app.use(requestLogger);
+
+  // Body parsing middleware
   app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
+  // Error handling middleware
+  app.use(errorLogger);
 
   RegisterRoutes(app); // tsoa routes
 
@@ -22,7 +32,7 @@ export function createApp() {
     next: express.NextFunction
   ): express.Response | void => {
     // Log the error for debugging purposes
-    // console.error("Error occurred:", err);
+    logger.error('App error', { error: err });
     if (err instanceof ApiError) {
       // Handle your custom API errors
       return res.status(err.statusCode).json({
@@ -32,6 +42,7 @@ export function createApp() {
     }
 
     if (err instanceof ValidateError) {
+      logger.error('Validation error', { error: err });
       return res.status((err as any).status).json({
         message: err.message,
         details: (err as any).fields,
@@ -39,7 +50,7 @@ export function createApp() {
     }
 
     // Fallback for any other unhandled errors
-    console.error("Unhandled error:", err);
+    logger.error('Unhandled error', { error: err });
     return res.status(500).json({
       message: "An unexpected error occurred.",
     });

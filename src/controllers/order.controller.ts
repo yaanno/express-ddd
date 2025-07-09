@@ -9,8 +9,10 @@ import {
   BadRequestError,
   ConflictError,
   InternalServerError,
+  ApiError,
 } from "../errors/api.errors";
 import { InMemoryOrderRepository } from "../infrastructure/in-memory-order.repository";
+import { logger } from "../shared/logger";
 
 const repo: OrderRepository = new InMemoryOrderRepository();
 
@@ -29,58 +31,71 @@ export class OrderController extends Controller {
     message: "Invalid input data",
     details: { field: "error" },
   })
-  @Response(409, "Conflict", { message: "Resource already exists" }) // Example for a potential conflict
+  @Response(409, "Conflict", { message: "Resource already exists" })
   @Response(500, "Internal Server Error", {
     message: "An unexpected error occurred",
   })
   public async createOrder(@Body() dto: CreateOrderDTO): Promise<Order> {
+    const method = 'createOrder';
+    logger.info(`[${method}] Creating new order`, { userId: dto.userId, productCount: dto.productIds.length });
+    
     try {
       // Validate the DTO before processing
+      logger.debug(`[${method}] Validating DTO`);
       validateDto(dto);
+      
       this.setStatus(201); // Set HTTP status to 201 Created
-      return await this.service.createOrder(dto);
+      
+      logger.debug(`[${method}] Creating order in service`);
+      const order = await this.service.createOrder(dto);
+      
+      logger.info(`[${method}] Order created successfully`, { orderId: order.id });
+      return order;
+      
     } catch (error) {
       if (error instanceof BadRequestError) {
+        logger.warn(`[${method}] Bad request`, { error: error.message, details: error.details });
         this.setStatus(400);
         throw error;
       }
+      
       if (error instanceof ConflictError) {
+        logger.warn(`[${method}] Conflict`, { error: error.message });
         this.setStatus(409);
         throw error;
       }
-      if (error instanceof InternalServerError) {
-        this.setStatus(500);
-        throw error;
-      }
-      // Fallback for unexpected errors
-      this.setStatus(500);
-      throw new InternalServerError();
+      
+      // Log unexpected errors
+      logger.error(`[${method}] Internal server error`, { 
+        error: error instanceof Error ? error.message : 'Unknown error',
+        stack: error instanceof Error ? error.stack : undefined 
+      });
+      
+      throw new InternalServerError('Failed to create order');
     }
   }
 
-  /**
-   * Get all orders
-   * @returns {Promise<Order[]>} List of all orders
-   */
-  @Response(200, "Success", [
-    // Example of TSOA response definition for success
-    {
-      id: "1",
-      userId: "123",
-      productIds: ["Example Item 1"],
-    },
-  ])
+  @Get()
+  @Response(200, "Success")
   @Response(500, "Internal Server Error", {
     message: "An unexpected error occurred",
   })
-  @Get()
   public async getOrders(): Promise<Order[]> {
+    const method = 'getOrders';
+    logger.info(`[${method}] Fetching all orders`);
+    
     try {
-      return await this.service.getAllOrders();
+      const orders = await this.service.getAllOrders();
+      logger.debug(`[${method}] Retrieved ${orders.length} orders`);
+      return orders;
+      
     } catch (error) {
-      // Handle any errors that might occur during the request
-      this.setStatus(500); // Set HTTP status to 500 Internal Server Error
-      throw new Error("An unexpected error occurred");
+      logger.error(`[${method}] Failed to fetch orders`, { 
+        error: error instanceof Error ? error.message : 'Unknown error',
+        stack: error instanceof Error ? error.stack : undefined 
+      });
+      
+      throw new InternalServerError('Failed to fetch orders');
     }
   }
 }

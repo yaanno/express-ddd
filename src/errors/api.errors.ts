@@ -59,3 +59,15 @@ export class ValidateError extends ApiError {
     super(message, 400, details);
   }
 }
+
+export class RepositoryError extends ApiError {
+  constructor(message: string = "Repository error", details?: any) {
+    super(message, 500, details);
+  }
+}
+
+export class ServiceError extends ApiError {
+  constructor(message: string = "Service error", details?: any) {
+    super(message, 500, details);
+  }
+}

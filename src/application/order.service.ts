@@ -2,22 +2,71 @@ import { Order } from "../domain/order.entity";
 import { EmailAddress } from "../domain/value-objects/email-address.vo";
 import { CreateOrderDTO } from "../dtos/create-order.dto";
 import { OrderRepository } from "../domain/order.repository";
+import { logger } from "../shared/logger";
 
 export class OrderService {
+  private readonly serviceName = 'OrderService';
+  
   constructor(private repo: OrderRepository) {}
 
   async createOrder(dto: CreateOrderDTO): Promise<Order> {
-    const order = new Order(
-      Math.random().toString(36).substring(2),
-      dto.userId,
-      new EmailAddress(dto.userEmail),
-      dto.productIds,
-      new Date()
-    );
-    return await this.repo.save(order);
+    const method = 'createOrder';
+    logger.info(`[${this.serviceName}.${method}] Creating order for user`, { 
+      userId: dto.userId,
+      productCount: dto.productIds.length 
+    });
+
+    try {
+      const orderId = Math.random().toString(36).substring(2);
+      logger.debug(`[${this.serviceName}.${method}] Generated order ID`, { 
+        orderId 
+      });
+      
+      const order = new Order(
+        orderId,
+        dto.userId,
+        new EmailAddress(dto.userEmail),
+        dto.productIds,
+        new Date()
+      );
+
+      logger.debug(`[${this.serviceName}.${method}] Saving order to repository`);
+      const savedOrder = await this.repo.save(order);
+      
+      logger.info(`[${this.serviceName}.${method}] Order created successfully`, { 
+        orderId: savedOrder.id,
+        userId: savedOrder.userId
+      });
+      
+      return savedOrder;
+      
+    } catch (error) {
+      logger.error(`[${this.serviceName}.${method}] Failed to create order`, { 
+        error: error instanceof Error ? error.message : 'Unknown error',
+        stack: error instanceof Error ? error.stack : undefined,
+        userId: dto.userId
+      });
+      throw error;
+    }
   }
 
   async getAllOrders(): Promise<Order[]> {
-    return await this.repo.findAll();
+    const method = 'getAllOrders';
+    logger.debug(`[${this.serviceName}.${method}] Fetching all orders`);
+    
+    try {
+      const orders = await this.repo.findAll();
+      logger.info(`[${this.serviceName}.${method}] Retrieved orders`, { 
+        count: orders.length 
+      });
+      return orders;
+      
+    } catch (error) {
+      logger.error(`[${this.serviceName}.${method}] Failed to fetch orders`, { 
+        error: error instanceof Error ? error.message : 'Unknown error',
+        stack: error instanceof Error ? error.stack : undefined
+      });
+      throw error;
+    }
   }
 }
