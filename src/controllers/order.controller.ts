@@ -2,17 +2,15 @@
 import { Controller, Post, Route, Body, Get, Tags, Response } from "tsoa";
 import { CreateOrderDTO } from "../dtos/create-order.dto";
 import { Order } from "../domain/order.entity";
-import { OrderService } from "../services/order.service";
-import {
-  InMemoryOrderRepository,
-  OrderRepository,
-} from "../repositories/order.repository";
+import { OrderService } from "../application/order.service";
+import { OrderRepository } from "../domain/order.repository";
 import { validateDto } from "../shared/validate";
 import {
   BadRequestError,
   ConflictError,
   InternalServerError,
 } from "../errors/api.errors";
+import { InMemoryOrderRepository } from "../infrastructure/in-memory-order.repository";
 
 const repo: OrderRepository = new InMemoryOrderRepository();
 
@@ -42,7 +40,6 @@ export class OrderController extends Controller {
       this.setStatus(201); // Set HTTP status to 201 Created
       return this.service.createOrder(dto);
     } catch (error) {
-      console.error("Error creating order:", error);
       if (error instanceof BadRequestError) {
         this.setStatus(400);
         throw error;

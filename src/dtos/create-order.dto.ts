@@ -1,7 +1,7 @@
 import { IsEmail, IsString, IsArray, ArrayNotEmpty } from "class-validator";
 
 export class CreateOrderDTO {
-  @IsString()
+  @IsString({ message: "HOLD ON" })
   userId: string;
 
   @IsEmail()

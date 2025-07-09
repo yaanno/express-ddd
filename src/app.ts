@@ -4,6 +4,7 @@ import { RegisterRoutes } from "./routes";
 import swaggerUi from "swagger-ui-express";
 import * as swaggerDocument from "./swagger.json";
 import { ApiError } from "./errors/api.errors";
+import { ValidateError } from "tsoa";
 
 export function createApp() {
   const app = express();
@@ -30,11 +31,9 @@ export function createApp() {
       });
     }
 
-    // Handle TSOA validation errors (if you use TSOA's validation)
-    // This is a simplified example; TSOA's generated routes.ts usually has a more robust one
-    if (err && typeof err === "object" && "status" in err && "fields" in err) {
+    if (err instanceof ValidateError) {
       return res.status((err as any).status).json({
-        message: "Validation failed",
+        message: err.message,
         details: (err as any).fields,
       });
     }

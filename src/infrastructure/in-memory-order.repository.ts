@@ -1,9 +1,5 @@
 import { Order } from "../domain/order.entity";
-
-export interface OrderRepository {
-  save(order: Order): Order;
-  findAll(): Order[];
-}
+import { OrderRepository } from "../domain/order.repository";
 
 export class InMemoryOrderRepository implements OrderRepository {
   private orders: Order[] = [];

@@ -1,4 +1,4 @@
-import { OrderService } from "../services/order.service";
+import { OrderService } from "../application/order.service";
 import { CreateOrderDTO } from "../dtos/create-order.dto";
 
 export class OrderEventHandler {

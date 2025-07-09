@@ -1,7 +1,7 @@
 import { Order } from "../domain/order.entity";
 import { EmailAddress } from "../domain/value-objects/email-address.vo";
 import { CreateOrderDTO } from "../dtos/create-order.dto";
-import { OrderRepository } from "../repositories/order.repository";
+import { OrderRepository } from "../domain/order.repository";
 
 export class OrderService {
   constructor(private repo: OrderRepository) {}

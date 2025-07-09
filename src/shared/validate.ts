@@ -1,6 +1,7 @@
 import { plainToInstance } from "class-transformer";
 import { validate } from "class-validator";
 import { Request, Response, NextFunction } from "express";
+import { BadRequestError } from "../errors/api.errors";
 
 export function validateDto(dtoClass: any) {
   return async (req: Request, res: Response, next: NextFunction) => {
@@ -12,7 +13,8 @@ export function validateDto(dtoClass: any) {
         property: err.property,
         constraints: err.constraints,
       }));
-      return res.status(400).json({ errors: messages });
+      console.log(messages);
+      throw new BadRequestError();
     }
 
     req.body = instance; // validated and transformed

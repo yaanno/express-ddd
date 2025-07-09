@@ -53,3 +53,9 @@ export class ServiceUnavailableError extends ApiError {
     super(message, 503, details);
   }
 }
+
+export class ValidateError extends ApiError {
+  constructor(message: string = "Bad request", details?: any) {
+    super(message, 400, details);
+  }
+}
