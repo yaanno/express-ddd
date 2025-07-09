@@ -6,7 +6,7 @@ import { OrderRepository } from "../domain/order.repository";
 export class OrderService {
   constructor(private repo: OrderRepository) {}
 
-  createOrder(dto: CreateOrderDTO): Order {
+  async createOrder(dto: CreateOrderDTO): Promise<Order> {
     const order = new Order(
       Math.random().toString(36).substring(2),
       dto.userId,
@@ -14,10 +14,10 @@ export class OrderService {
       dto.productIds,
       new Date()
     );
-    return this.repo.save(order);
+    return await this.repo.save(order);
   }
 
-  getAllOrders(): Order[] {
-    return this.repo.findAll();
+  async getAllOrders(): Promise<Order[]> {
+    return await this.repo.findAll();
   }
 }

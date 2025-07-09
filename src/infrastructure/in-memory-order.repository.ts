@@ -4,12 +4,12 @@ import { OrderRepository } from "../domain/order.repository";
 export class InMemoryOrderRepository implements OrderRepository {
   private orders: Order[] = [];
 
-  save(order: Order): Order {
+  async save(order: Order): Promise<Order> {
     this.orders.push(order);
     return order;
   }
 
-  findAll(): Order[] {
+  async findAll(): Promise<Order[]> {
     return this.orders;
   }
 }

@@ -38,7 +38,7 @@ export class OrderController extends Controller {
       // Validate the DTO before processing
       validateDto(dto);
       this.setStatus(201); // Set HTTP status to 201 Created
-      return this.service.createOrder(dto);
+      return await this.service.createOrder(dto);
     } catch (error) {
       if (error instanceof BadRequestError) {
         this.setStatus(400);
@@ -76,7 +76,7 @@ export class OrderController extends Controller {
   @Get()
   public async getOrders(): Promise<Order[]> {
     try {
-      return this.service.getAllOrders();
+      return await this.service.getAllOrders();
     } catch (error) {
       // Handle any errors that might occur during the request
       this.setStatus(500); // Set HTTP status to 500 Internal Server Error
