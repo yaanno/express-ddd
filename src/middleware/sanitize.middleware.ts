@@ -11,14 +11,14 @@ export const sanitizeInputs = [
   (req: Request, res: Response, next: NextFunction) => {
     try {
       // Sanitize request body
-      if (req.body) {
-        Object.keys(req.body).forEach(key => {
-          if (typeof req.body[key] === 'string') {
-            logger.info('Sanitizing input', { key, value: req.body[key] });
-            req.body[key] = xss(req.body[key].trim());
-          }
-        });
-      }
+      // if (req.body) {
+      //   Object.keys(req.body).forEach(key => {
+      //     if (typeof req.body[key] === 'string') {
+      //       logger.info('Sanitizing input', { key, value: req.body[key] });
+      //       req.body[key] = xss(req.body[key].trim());
+      //     }
+      //   });
+      // }
 
       // Sanitize query parameters
       if (req.query) {

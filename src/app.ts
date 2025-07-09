@@ -10,6 +10,7 @@ import { errorLogger, requestLogger } from "./middleware/request-logger.middlewa
 import helmet from "helmet";
 import { sanitizeInputs } from "./middleware/sanitize.middleware";
 import { corsMiddleware } from "./middleware/cors.middleware";
+import { securityHeaders, cspMiddleware } from "./middleware/security.middleware";
 
 export function createApp() {
   const app = express();
@@ -23,13 +24,18 @@ export function createApp() {
   // Error handling middleware
   app.use(errorLogger);
 
-  app.use(helmet()); // Set various HTTP headers for security
+  app.use(helmet());
+  app.use(helmet.hidePoweredBy()); // Remove X-Powered-By header
+  app.use(helmet.noSniff()); // Add X-Content-Type-Options
+  app.use(helmet.frameguard({ action: 'deny' })); // Prevent clickjacking
+  app.use(securityHeaders); // Our custom security headers
+  app.use(cspMiddleware); // CSP should come after other security middleware
 
   // Enable CORS with secure defaults
   app.use(corsMiddleware);
 
   // Input sanitization
-  // app.use(sanitizeInputs);
+  app.use(sanitizeInputs);
 
   RegisterRoutes(app); // tsoa routes
 
