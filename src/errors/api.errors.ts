@@ -60,6 +60,12 @@ export class ValidateError extends ApiError {
   }
 }
 
+export class ValidationError extends ApiError {
+  constructor(message: string = 'Validation Error', public details: any[] = []) {
+    super(message, 422, details);
+  }
+}
+
 export class RepositoryError extends ApiError {
   constructor(message: string = "Repository error", details?: any) {
     super(message, 500, details);

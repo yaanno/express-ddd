@@ -7,6 +7,9 @@ import { ApiError } from "./errors/api.errors";
 import { ValidateError } from "tsoa";
 import { logger } from "./shared/logger";
 import { errorLogger, requestLogger } from "./middleware/request-logger.middleware";
+import helmet from "helmet";
+import { sanitizeInputs } from "./middleware/sanitize.middleware";
+import { corsMiddleware } from "./middleware/cors.middleware";
 
 export function createApp() {
   const app = express();
@@ -19,6 +22,14 @@ export function createApp() {
   app.use(express.urlencoded({ extended: true }));
   // Error handling middleware
   app.use(errorLogger);
+
+  app.use(helmet()); // Set various HTTP headers for security
+
+  // Enable CORS with secure defaults
+  app.use(corsMiddleware);
+
+  // Input sanitization
+  // app.use(sanitizeInputs);
 
   RegisterRoutes(app); // tsoa routes
 
