@@ -1,7 +1,7 @@
 import { EmailAddress } from "./value-objects/email-address.vo";
 
 /**
- * Order entity
+ * @description: Order entity
  * @param {string} id - The order id
  * @param {string} userId - The user id
  * @param {EmailAddress} userEmail - The user email

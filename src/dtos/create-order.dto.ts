@@ -1,7 +1,7 @@
 import { IsEmail, IsString, IsArray, ArrayNotEmpty } from "class-validator";
 
 /**
- * Create order DTO
+ * @description: Create order DTO
  * @param {string} userId - The user id
  * @param {string} userEmail - The user email
  * @param {string[]} productIds - The product ids

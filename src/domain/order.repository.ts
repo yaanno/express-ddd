@@ -1,7 +1,7 @@
 import { Order } from "./order.entity";
 
 /**
- * Order repository interface
+ * @description: Order repository interface
  * @param {Order} order - The order to save
  * @returns {Promise<Order>} The saved order
  */

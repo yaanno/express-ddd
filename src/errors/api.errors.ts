@@ -1,5 +1,5 @@
 /**
- * Base custom error class
+ * @description: Base custom error class
  * @param {string} message - The error message
  * @param {number} statusCode - The error status code
  * @param {any} details - The error details
@@ -20,7 +20,7 @@ export class ApiError extends Error {
 }
 
 /**
- * Not found error
+ * @description: Not found error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {NotFoundError} The not found error
@@ -32,7 +32,7 @@ export class NotFoundError extends ApiError {
 }
 
 /**
- * Bad request error
+ * @description: Bad request error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {BadRequestError} The bad request error
@@ -44,7 +44,7 @@ export class BadRequestError extends ApiError {
 }
 
 /**
- * Conflict error
+ * @description: Conflict error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {ConflictError} The conflict error
@@ -56,7 +56,7 @@ export class ConflictError extends ApiError {
 }
 
 /**
- * Internal server error
+ * @description: Internal server error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {InternalServerError} The internal server error
@@ -68,7 +68,7 @@ export class InternalServerError extends ApiError {
 }
 
 /**
- * Unauthorized error
+ * @description: Unauthorized error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {UnauthorizedError} The unauthorized error
@@ -80,7 +80,7 @@ export class UnauthorizedError extends ApiError {
 }
 
 /**
- * Forbidden error
+ * @description: Forbidden error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {ForbiddenError} The forbidden error
@@ -91,7 +91,7 @@ export class ForbiddenError extends ApiError {
   }
 }
 /**
- * Service unavailable error
+ * @description: Service unavailable error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {ServiceUnavailableError} The service unavailable error
@@ -103,7 +103,7 @@ export class ServiceUnavailableError extends ApiError {
 }
 
 /**
- * Validate  error
+ * @description: Validate  error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {ValidateError} The validate error
@@ -115,7 +115,7 @@ export class ValidateError extends ApiError {
 }
 
 /**
- * Validation error
+ * @description: Validation error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {ValidationError} The validation error
@@ -127,7 +127,7 @@ export class ValidationError extends ApiError {
 }
 
 /**
- * Repository error
+ * @description: Repository error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {RepositoryError} The repository error
@@ -139,7 +139,7 @@ export class RepositoryError extends ApiError {
 }
 
 /**
- * Service error
+ * @description: Service error
  * @param {string} message - The error message
  * @param {any} details - The error details
  * @returns {ServiceError} The service error

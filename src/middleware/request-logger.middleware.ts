@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { logger } from '../shared/logger';
 
 /**
- * Request logger middleware
+ * @description: Request logger middleware
  * @param {Request} req - The request object
  * @param {Response} res - The response object
  * @param {NextFunction} next - The next function
@@ -16,7 +16,7 @@ export const requestLogger = (
   const { method, originalUrl, body, query, params, headers } = req;
 
   /**
-   * Log the incoming request
+   * @description: Log the incoming request
    */
   logger.info('Incoming Request', {
     method,
@@ -31,14 +31,14 @@ export const requestLogger = (
   });
 
   /**
-   * Capture response finish event
+   * @description: Capture response finish event
    */
   res.on('finish', () => {
     const duration = Date.now() - start;
     const { statusCode } = res;
 
     /**
-     * Log the response
+     * @description: Log the response
      */
     logger.info('Request Completed', {
       method,
@@ -52,7 +52,7 @@ export const requestLogger = (
 };
 
 /**
- * Error logging middleware
+ * @description: Error logging middleware
  * @param {Error} err - The error object
  * @param {Request} req - The request object
  * @param {Response} res - The response object

@@ -11,7 +11,7 @@ import {
   securityHeaders,
   cspMiddleware,
 } from "./middleware/security.middleware";
-import { errorHandler } from "./middleware/error-handlng.middleware";
+import { errorHandler } from "./middleware/error-handling.middleware";
 
 /**
  * Create express app

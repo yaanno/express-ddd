@@ -11,12 +11,12 @@ import { logger } from '../shared/logger';
  */
 export const sanitizeInputs = [
   /**
-   * Trim and escape all string fields in the request body
+   * @description: Trim and escape all string fields in the request body
    */
   (req: Request, res: Response, next: NextFunction) => {
     try {
       /**
-       * Sanitize request body
+       * @description: Sanitize request body
        */
       // if (req.body) {
       //   Object.keys(req.body).forEach(key => {
@@ -28,7 +28,7 @@ export const sanitizeInputs = [
       // }
 
       /**
-       * Sanitize query parameters
+       * @description: Sanitize query parameters
        */
       if (req.query) {
         Object.keys(req.query).forEach(key => {
@@ -40,7 +40,7 @@ export const sanitizeInputs = [
       }
 
       /**
-       * Sanitize route parameters
+       * @description: Sanitize route parameters
        */
       if (req.params) {
         Object.keys(req.params).forEach(key => {
@@ -62,14 +62,14 @@ export const sanitizeInputs = [
   },
   
   /**
-   * Add security headers using helmet
+   * @description: Add security headers using helmet
    * @param {Request} req - The request object
    * @param {Response} res - The response object
    * @param {NextFunction} next - The next function
    */
   (req: Request, res: Response, next: NextFunction) => {
     /**
-     * Set security headers
+     * @description: Set security headers
      */
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');

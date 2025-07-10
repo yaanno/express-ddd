@@ -20,7 +20,7 @@ const repo: OrderRepository = new InMemoryOrderRepository();
 @Tags("Orders")
 export class OrderController extends Controller {
   /**
-   * Order service
+   * @description: Order service
    * @param {OrderRepository} repo - The order repository
    * @returns {OrderService} The order service
    */
@@ -41,7 +41,7 @@ export class OrderController extends Controller {
     message: "An unexpected error occurred",
   })
   /**
-   * Create order
+   * @description: Create order
    * @param {CreateOrderDTO} dto - The create order dto
    * @returns {Promise<Order>} The created order
    */
@@ -91,7 +91,7 @@ export class OrderController extends Controller {
     message: "An unexpected error occurred",
   })
   /**
-   * Get orders
+   * @description: Get orders
    * @returns {Promise<Order[]>} The list of orders
    */
   public async getOrders(): Promise<Order[]> {

@@ -3,7 +3,7 @@ import { contentSecurityPolicy } from 'helmet';
 type ContentSecurityPolicyOptions = Parameters<typeof contentSecurityPolicy>[0];
 
 /**
- * Content Security Policy configuration
+ * @description: Content Security Policy configuration
  * @param {ContentSecurityPolicyOptions} cspConfig - The content security policy configuration
  * @returns {ContentSecurityPolicyOptions} The content security policy configuration
  */

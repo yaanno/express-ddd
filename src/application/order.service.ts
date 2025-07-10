@@ -12,6 +12,10 @@ import { logger } from "../shared/logger";
 export class OrderService {
   private readonly serviceName = 'OrderService';
   
+  /**
+   * Order service constructor
+   * @param {OrderRepository} repo - The order repository
+   */
   constructor(private repo: OrderRepository) {}
 
   /**
