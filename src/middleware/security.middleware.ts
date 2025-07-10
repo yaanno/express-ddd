@@ -8,7 +8,7 @@ export const cspMiddleware = helmet.contentSecurityPolicy(cspConfig);
 
 // Add security headers middleware
 export const securityHeaders = (
-  req: Request,
+  _req: Request,
   res: Response,
   next: NextFunction
 ) => {

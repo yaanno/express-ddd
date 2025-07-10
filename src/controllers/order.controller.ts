@@ -19,6 +19,11 @@ const repo: OrderRepository = new InMemoryOrderRepository();
 @Route("orders")
 @Tags("Orders")
 export class OrderController extends Controller {
+  /**
+   * Order service
+   * @param {OrderRepository} repo - The order repository
+   * @returns {OrderService} The order service
+   */
   private service: OrderService = new OrderService(repo);
 
   @Post()
@@ -35,6 +40,11 @@ export class OrderController extends Controller {
   @Response(500, "Internal Server Error", {
     message: "An unexpected error occurred",
   })
+  /**
+   * Create order
+   * @param {CreateOrderDTO} dto - The create order dto
+   * @returns {Promise<Order>} The created order
+   */
   public async createOrder(@Body() dto: CreateOrderDTO): Promise<Order> {
     const method = 'createOrder';
     logger.info(`[${method}] Creating new order`, { userId: dto.userId, productCount: dto.productIds.length });
@@ -80,6 +90,10 @@ export class OrderController extends Controller {
   @Response(500, "Internal Server Error", {
     message: "An unexpected error occurred",
   })
+  /**
+   * Get orders
+   * @returns {Promise<Order[]>} The list of orders
+   */
   public async getOrders(): Promise<Order[]> {
     const method = 'getOrders';
     logger.info(`[${method}] Fetching all orders`);

@@ -1,6 +1,12 @@
 import { Request, Response, NextFunction } from 'express';
 import { logger } from '../shared/logger';
 
+/**
+ * Request logger middleware
+ * @param {Request} req - The request object
+ * @param {Response} res - The response object
+ * @param {NextFunction} next - The next function
+ */
 export const requestLogger = (
   req: Request,
   res: Response,
@@ -9,7 +15,9 @@ export const requestLogger = (
   const start = Date.now();
   const { method, originalUrl, body, query, params, headers } = req;
 
-  // Log the incoming request
+  /**
+   * Log the incoming request
+   */
   logger.info('Incoming Request', {
     method,
     url: originalUrl,
@@ -22,12 +30,16 @@ export const requestLogger = (
     },
   });
 
-  // Capture response finish event
+  /**
+   * Capture response finish event
+   */
   res.on('finish', () => {
     const duration = Date.now() - start;
     const { statusCode } = res;
 
-    // Log the response
+    /**
+     * Log the response
+     */
     logger.info('Request Completed', {
       method,
       url: originalUrl,
@@ -39,7 +51,13 @@ export const requestLogger = (
   next();
 };
 
-// Error logging middleware
+/**
+ * Error logging middleware
+ * @param {Error} err - The error object
+ * @param {Request} req - The request object
+ * @param {Response} res - The response object
+ * @param {NextFunction} next - The next function
+ */
 export const errorLogger = (
   err: Error,
   req: Request,

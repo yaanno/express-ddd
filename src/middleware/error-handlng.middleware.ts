@@ -3,6 +3,13 @@ import { logger } from '../shared/logger';
 import { ApiError } from '../errors/api.errors';
 import { ValidateError } from 'tsoa';
 
+/**
+ * Error handler middleware
+ * @param {unknown} err - The error object
+ * @param {express.Request} _req - The request object
+ * @param {express.Response} res - The response object
+ * @param {express.NextFunction} _next - The next function
+ */
 export const errorHandler = ((
     err: unknown,
     _req: express.Request,

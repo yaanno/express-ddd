@@ -2,10 +2,20 @@ import { Order } from "../domain/order.entity";
 import { OrderRepository } from "../domain/order.repository";
 import { logger } from "../shared/logger";
 
+/**
+ * In-memory order repository
+ * @param {Order} order - The order to save
+ * @returns {Promise<Order>} The saved order
+ */
 export class InMemoryOrderRepository implements OrderRepository {
   private readonly repositoryName = 'InMemoryOrderRepository';
   private orders: Order[] = [];
 
+  /**
+   * Save an order
+   * @param {Order} order - The order to save
+   * @returns {Promise<Order>} The saved order
+   */
   async save(order: Order): Promise<Order> {
     const method = 'save';
     logger.debug(`[${this.repositoryName}.${method}] Saving order`, { 
@@ -31,6 +41,10 @@ export class InMemoryOrderRepository implements OrderRepository {
     }
   }
 
+  /**
+   * Find all orders
+   * @returns {Promise<Order[]>} The list of orders
+   */
   async findAll(): Promise<Order[]> {
     const method = 'findAll';
     logger.debug(`[${this.repositoryName}.${method}] Fetching all orders`);

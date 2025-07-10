@@ -1,4 +1,10 @@
-// Base custom error class
+/**
+ * Base custom error class
+ * @param {string} message - The error message
+ * @param {number} statusCode - The error status code
+ * @param {any} details - The error details
+ * @returns {ApiError} The api error
+ */
 export class ApiError extends Error {
   public readonly statusCode: number;
   public readonly details?: any;
@@ -13,65 +19,131 @@ export class ApiError extends Error {
   }
 }
 
-// Specific error types
+/**
+ * Not found error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {NotFoundError} The not found error
+ */
 export class NotFoundError extends ApiError {
   constructor(message: string = "Resource not found", details?: any) {
     super(message, 404, details);
   }
 }
 
+/**
+ * Bad request error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {BadRequestError} The bad request error
+ */
 export class BadRequestError extends ApiError {
   constructor(message: string = "Bad request", details?: any) {
     super(message, 400, details);
   }
 }
 
+/**
+ * Conflict error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {ConflictError} The conflict error
+ */
 export class ConflictError extends ApiError {
   constructor(message: string = "Conflict", details?: any) {
     super(message, 409, details);
   }
 }
 
-// Add other common errors as needed, e.g., UnauthorizedError (401), ForbiddenError (403), InternalServerError (500)
+/**
+ * Internal server error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {InternalServerError} The internal server error
+ */
 export class InternalServerError extends ApiError {
   constructor(message: string = "Internal server error", details?: any) {
     super(message, 500, details);
   }
 }
+
+/**
+ * Unauthorized error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {UnauthorizedError} The unauthorized error
+ */
 export class UnauthorizedError extends ApiError {
   constructor(message: string = "Unauthorized", details?: any) {
     super(message, 401, details);
   }
 }
+
+/**
+ * Forbidden error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {ForbiddenError} The forbidden error
+ */
 export class ForbiddenError extends ApiError {
   constructor(message: string = "Forbidden", details?: any) {
     super(message, 403, details);
   }
 }
+/**
+ * Service unavailable error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {ServiceUnavailableError} The service unavailable error
+ */
 export class ServiceUnavailableError extends ApiError {
   constructor(message: string = "Service unavailable", details?: any) {
     super(message, 503, details);
   }
 }
 
+/**
+ * Validate  error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {ValidateError} The validate error
+ */
 export class ValidateError extends ApiError {
   constructor(message: string = "Bad request", details?: any) {
     super(message, 400, details);
   }
 }
 
+/**
+ * Validation error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {ValidationError} The validation error
+ */
 export class ValidationError extends ApiError {
   constructor(message: string = 'Validation Error', public details: any[] = []) {
     super(message, 422, details);
   }
 }
 
+/**
+ * Repository error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {RepositoryError} The repository error
+ */
 export class RepositoryError extends ApiError {
   constructor(message: string = "Repository error", details?: any) {
     super(message, 500, details);
   }
 }
 
+/**
+ * Service error
+ * @param {string} message - The error message
+ * @param {any} details - The error details
+ * @returns {ServiceError} The service error
+ */
 export class ServiceError extends ApiError {
   constructor(message: string = "Service error", details?: any) {
     super(message, 500, details);

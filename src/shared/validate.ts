@@ -3,6 +3,11 @@ import { validate } from "class-validator";
 import { Request, Response, NextFunction } from "express";
 import { BadRequestError } from "../errors/api.errors";
 
+/**
+ * Validate dto
+ * @param {any} dtoClass - The dto class
+ * @returns {Function} The validate dto function
+ */
 export function validateDto(dtoClass: any) {
   return async (req: Request, res: Response, next: NextFunction) => {
     const instance = plainToInstance(dtoClass, req.body);

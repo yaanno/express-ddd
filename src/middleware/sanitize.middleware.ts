@@ -5,12 +5,19 @@ import { logger } from '../shared/logger';
 
 /**
  * Middleware to sanitize request body, query, and params
+ * @param {Request} req - The request object
+ * @param {Response} res - The response object
+ * @param {NextFunction} next - The next function
  */
 export const sanitizeInputs = [
-  // Trim and escape all string fields in the request body
+  /**
+   * Trim and escape all string fields in the request body
+   */
   (req: Request, res: Response, next: NextFunction) => {
     try {
-      // Sanitize request body
+      /**
+       * Sanitize request body
+       */
       // if (req.body) {
       //   Object.keys(req.body).forEach(key => {
       //     if (typeof req.body[key] === 'string') {
@@ -20,7 +27,9 @@ export const sanitizeInputs = [
       //   });
       // }
 
-      // Sanitize query parameters
+      /**
+       * Sanitize query parameters
+       */
       if (req.query) {
         Object.keys(req.query).forEach(key => {
           if (typeof req.query[key] === 'string') {
@@ -30,7 +39,9 @@ export const sanitizeInputs = [
         });
       }
 
-      // Sanitize route parameters
+      /**
+       * Sanitize route parameters
+       */
       if (req.params) {
         Object.keys(req.params).forEach(key => {
           if (typeof req.params[key] === 'string') {
@@ -50,9 +61,16 @@ export const sanitizeInputs = [
     }
   },
   
-  // Add security headers using helmet
+  /**
+   * Add security headers using helmet
+   * @param {Request} req - The request object
+   * @param {Response} res - The response object
+   * @param {NextFunction} next - The next function
+   */
   (req: Request, res: Response, next: NextFunction) => {
-    // Set security headers
+    /**
+     * Set security headers
+     */
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('X-XSS-Protection', '1; mode=block');
@@ -63,9 +81,12 @@ export const sanitizeInputs = [
   }
 ];
 
-// /**
-//  * Middleware to validate and sanitize order creation input
-//  */
+/**
+ * Middleware to validate and sanitize order creation input
+ * @param {Request} req - The request object
+ * @param {Response} res - The response object
+ * @param {NextFunction} next - The next function
+ */
 // export const validateAndSanitizeOrderInput = [
 //   // Validate and sanitize userId
 //   body('userId')

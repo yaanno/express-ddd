@@ -4,11 +4,21 @@ import { CreateOrderDTO } from "../dtos/create-order.dto";
 import { OrderRepository } from "../domain/order.repository";
 import { logger } from "../shared/logger";
 
+/**
+ * Order service
+ * @param {OrderRepository} repo - The order repository
+ * @returns {OrderService} The order service
+ */
 export class OrderService {
   private readonly serviceName = 'OrderService';
   
   constructor(private repo: OrderRepository) {}
 
+  /**
+   * Create order
+   * @param {CreateOrderDTO} dto - The create order dto
+   * @returns {Promise<Order>} The created order
+   */
   async createOrder(dto: CreateOrderDTO): Promise<Order> {
     const method = 'createOrder';
     logger.info(`[${this.serviceName}.${method}] Creating order for user`, { 
@@ -50,6 +60,10 @@ export class OrderService {
     }
   }
 
+  /**
+   * Get all orders
+   * @returns {Promise<Order[]>} The list of orders
+   */
   async getAllOrders(): Promise<Order[]> {
     const method = 'getAllOrders';
     logger.debug(`[${this.serviceName}.${method}] Fetching all orders`);
