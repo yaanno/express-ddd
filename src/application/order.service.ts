@@ -3,6 +3,7 @@ import { EmailAddress } from "../domain/value-objects/email-address.vo";
 import { CreateOrderDTO } from "../dtos/create-order.dto";
 import { OrderRepository } from "../domain/order.repository";
 import { logger } from "../shared/logger";
+import { RetrieveOrderDTO } from "../dtos/retrieve-order.dto";
 
 /**
  * Order service
@@ -23,7 +24,7 @@ export class OrderService {
    * @param {CreateOrderDTO} dto - The create order dto
    * @returns {Promise<Order>} The created order
    */
-  async createOrder(dto: CreateOrderDTO): Promise<Order> {
+  async createOrder(dto: CreateOrderDTO): Promise<RetrieveOrderDTO> {
     const method = 'createOrder';
     logger.info(`[${this.serviceName}.${method}] Creating order for user`, { 
       userId: dto.userId,
@@ -39,7 +40,6 @@ export class OrderService {
       const order = new Order(
         orderId,
         dto.userId,
-        new EmailAddress(dto.userEmail),
         dto.productIds,
         new Date()
       );
@@ -52,7 +52,10 @@ export class OrderService {
         userId: savedOrder.userId
       });
       
-      return savedOrder;
+      return {
+        orderId: savedOrder.id,
+        productIds: savedOrder.productIds
+      };
       
     } catch (error) {
       logger.error(`[${this.serviceName}.${method}] Failed to create order`, { 
@@ -68,7 +71,7 @@ export class OrderService {
    * Get all orders
    * @returns {Promise<Order[]>} The list of orders
    */
-  async getAllOrders(): Promise<Order[]> {
+  async getAllOrders(): Promise<RetrieveOrderDTO[]> {
     const method = 'getAllOrders';
     logger.debug(`[${this.serviceName}.${method}] Fetching all orders`);
     
@@ -77,7 +80,10 @@ export class OrderService {
       logger.info(`[${this.serviceName}.${method}] Retrieved orders`, { 
         count: orders.length 
       });
-      return orders;
+      return orders.map(order => ({
+        orderId: order.id,
+        productIds: order.productIds
+      }));
       
     } catch (error) {
       logger.error(`[${this.serviceName}.${method}] Failed to fetch orders`, { 

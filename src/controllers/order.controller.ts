@@ -13,6 +13,7 @@ import {
 } from "../errors/api.errors";
 import { InMemoryOrderRepository } from "../infrastructure/in-memory-order.repository";
 import { logger } from "../shared/logger";
+import { RetrieveOrderDTO } from "../dtos/retrieve-order.dto";
 
 const repo: OrderRepository = new InMemoryOrderRepository();
 
@@ -45,7 +46,7 @@ export class OrderController extends Controller {
    * @param {CreateOrderDTO} dto - The create order dto
    * @returns {Promise<Order>} The created order
    */
-  public async createOrder(@Body() dto: CreateOrderDTO): Promise<Order> {
+  public async createOrder(@Body() dto: CreateOrderDTO): Promise<RetrieveOrderDTO> {
     const method = 'createOrder';
     logger.info(`[${method}] Creating new order`, { userId: dto.userId, productCount: dto.productIds.length });
     
@@ -59,7 +60,7 @@ export class OrderController extends Controller {
       logger.debug(`[${method}] Creating order in service`);
       const order = await this.service.createOrder(dto);
       
-      logger.info(`[${method}] Order created successfully`, { orderId: order.id });
+      logger.info(`[${method}] Order created successfully`, { orderId: order.orderId });
       return order;
       
     } catch (error) {
@@ -94,7 +95,7 @@ export class OrderController extends Controller {
    * @description: Get orders
    * @returns {Promise<Order[]>} The list of orders
    */
-  public async getOrders(): Promise<Order[]> {
+  public async getOrders(): Promise<RetrieveOrderDTO[]> {
     const method = 'getOrders';
     logger.info(`[${method}] Fetching all orders`);
     
